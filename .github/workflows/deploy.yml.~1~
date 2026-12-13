@@ -1,0 +1,75 @@
+name: Deploy satellite website
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      # Get the satellite website
+      - name: Checkout satellite website
+        uses: actions/checkout@v6
+        with:
+          path: website
+          persist-credentials: false
+
+      # Get the simulation software
+      - name: Checkout SatConAnalytic
+        uses: actions/checkout@v6
+        with:
+          repository: ohainaut/SatConAnalytic
+          ref: main
+          path: software
+          persist-credentials: false
+
+      # Assemble the published website
+      - name: Assemble website
+        run: |
+          mkdir public
+
+          git -C website archive HEAD | tar -x -C public
+
+          rm -rf public/.github
+
+          cp software/obsSky.html public/obsSky.html
+
+          test -s public/index.html
+          test -s public/obsSky.html
+
+          echo "Published files:"
+          ls -lh public/
+
+      # Configure GitHub Pages
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      # Prepare the deployment
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+      # Publish
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
