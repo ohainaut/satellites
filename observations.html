@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Effects on observations | Satellite skies</title><link rel="stylesheet" href="style.css"></head><body id="top"><a class="skip" href="#main">Skip to article</a><div class="page">
+<nav class="toc" aria-label="Table of contents"><div class="toc-content">
+<ul class="menu-links">
+  <li><a href="https://ohainaut.github.io/">OLIVIER HAINAUT</a></li>
+  <li><a href="index.html">Satellite Constellations &amp; Astronomy</a></li>
+  <li><a href="#top">Effects on observations</a>
+    <ul><li><a href="#trailing">Effective magnitude</a></li>
+      <li><a href="#crossings">Counting trails in a`n exposure</a></li>
+      <li><a href="#data-loss">From trail counts to data loss</a></li>
+      <li><a href="#total">Total data losses</a></li>
+      <li><a href="#special">Special cases</a></li>
+      <ul>
+        <li><a href="#spectroscopy">Spectroscopy and hidden sunlight</a></li>
+        <li><a href="#infrared">Thermal infrared and very short exposures</a></li>
+        <li><a href="#occultations">Occultations</a></li>
+      </ul>
+    </ul>
+  </div>
+</nav>
+
+
+<main class="content" id="main">
+<header class="hero">
+  <a href="figures/FORStrail.webp" target="_blank" rel="noopener"><img src="figures/FORStrail.webp" alt="A satellite crosses the field of view of the FORS2 instrument"><span class="credit">A satellite crosses the field of view of the FORS2 instrument . ESO</span></a></header>
+
+<nav class="pages" aria-label="Main navigation">
+  <a href="index.html">Overview</a>
+  <a href="observability.html" >Observability</a>
+  <a href="observations.html" aria-current="page">Observations</a>
+  <!--<a href="cumulative.html">Cumulative effects</a>-->
+  <!--<a href="mitigations.html">Mitigations</a>-->
+  <a href="simulations.html">Simulations</a>
+  <a href="satCon.html">WEB simulator</a>
+  <a href="index.html#references">Papers &amp; reports</a>
+</nav>
+
+
+
+<h1>Effects on observations</h1>
+<article><p><strong>A satellite trail appears as a streak across a field of stars. In this raw FORS exposure, the bright diagonal line passes close to a faint galaxy.</strong> The telescope tracks the stars and galaxies while the shutter is open. A moving satellite sends reflected sunlight onto successive pixels, recording its path across the detector. Where that path overlaps a galaxy, the same pixels collect light from both.</p>
+<p><strong>For a survey counting distant galaxies, a trail reduces the area that can be searched. For a project targeting one particular galaxy, that same area tells us how likely the target is to be affected.</strong> In the FORS image below, the trail makes about 5% of the field unusable, leaving about 95% available for the survey. If the trail falls at random relative to a single target, that 5% area loss translates into about a 5% chance that the trail overlaps the object of interest.</p>
+
+<!---
+<figure><a href="figures/FORStrail.webp" target="_blank" rel="noopener"><img src="figures/FORStrail.webp" alt="A bright satellite trail runs diagonally across a star field, passing to the right of a faint galaxy."></a><figcaption>a raw image from the VLT with FORS showing a faint galaxy almost zapped by a satellite</figcaption></figure>
+--->
+
+
+<section><h2 id="trailing">A satellite looks fainter on longer exposures</h2>
+<p><strong>A star illuminates the same small patch throughout an exposure. A satellite spends only a moment there before moving on.</strong> 
+  
+  For a star or a galaxy, doubling the exposure time doubles the light collected from the star. Ths background noise increases only by the square root of 2 (about 1.4), so the star’s signal-to-noise ratio improves by the same factor. A satellite crossing the field, however, may illuminate each pixel for only a fraction of a millisecond. Once it has passed, the amount of satellite light recorded there is fixed by its brightness and angular speed. Doubling the exposure collects no more light from that crossing, but the sky noise still increases by the square root of 2. The trail therefore becomes less visible against the sky: the longer the exposure, the less visible the trails becomes.</p>
+
+
+<figcaption>The magnitude is a measure of the brightness of an object. It is an inverse logarithmic scale: a star of magnitude 5 is 100 times <it>fainter</it> than one of magnitude 0. Magnitude 7 is the faintest star that can be detected with the naked eye under ideal conditions.</figcaption>
+
+
+<p><strong>The effective magnitude of a satellite takes its trailing into account.</strong> 
+  For a resolved trail, the effective magnitude is</p>
+
+  <div class="equation" style="text-align:center;margin:1rem 0" aria-label="Effective magnitude equals visual magnitude minus 2.5 times the base-ten logarithm of r divided by the product of omega and t"><i>m</i><sub>eff</sub> = <i>m</i> − 2.5 log<sub>10</sub>[<i>r</i> / (ω<i>t</i>)]</div>
+<p>Here <i>m</i> is the satellite’s apparent visual magnitude, <i>r</i> is the angular size of one resolution element (for example, the pixel scale or the seeing, measured as the full width at half maximum of a stellar image), ω is the satellite’s apparent angular velocity, and <i>t</i> is the exposure time. The ratio <i>r</i>/(ω<i>t</i>) is the fraction of the exposure the satellite spends crossing one resolution element. Its effective magnitude is the visual magnitude of a stationary star that would deliver the same light to that element over the full exposure. <a href="papers/BHG21.pdf">Bassa et al., §2.2</a>.</p>
+
+<figure><a href="figures/satEffMag.png" target="_blank" rel="noopener">
+  <img loading="lazy" src="figures/satEffMag.png" alt="Apparent and effective satellite magnitudes versus orbital altitude for exposures from 1 to 1,000 seconds."></a>
+  <figcaption>The blue line shows the visual magnitude of an example satellite as a function of its altitude. The other lines show its effective magnitude for different exposure times. At a given altitude, the effective magnitude gets fainter as the exposure time increases.
+  </figcaption></figure>
+
+<p><strong>A satellite will affect an exposure if its effective magnitude is brighter than the limiting magnitude of the instrument.</strong> 
+  The <em>limiting magnitude</em> is the magnitude of the faintest star that is detected on an exposure.</p>
+  
+  <p>The limiting magnitude depends on the telescope (in particular on its size), instrument, exposure time and sky background. 
+
+  A large-telescope imager typically reaches magnitude 23–26. A spectrograph disperses the light over many wavelength bins and might reach magnitude 19–20, or 14–16 at high spectral resolution. On a smaller telescopes, the limiging magnitudes will be much brighter.
+
+  A satellite with an apparent magnitude of 5 will have an effective magnitude of 17 on a 30-second exposure, which is easilly detected with an imaging camera even on a small telescope. The same satellite will have an effective magnitude of 22 on a 1000-second exposure, which is too faint to be detected by a spectrograph on a 4m-class telescope. The same satellite can therefore affect some observations but not others, depending on the instrument and exposure time.</p>
+
+
+  </p>
+</section>
+
+<section>
+  <h2 id="crossings">Counting trails in an exposure</h2>
+
+
+  <p><strong>Even an instantaneous image may contain a satellite. Leaving the shutter open admits additional satellites through the edge.</strong> 
+
+    The number of satellites crossing a field of view during an exposure can be estimated using by computing the position of each satellite suring the exposure (discrete method) or using the satellite density (analytical method) - both give the same results, but the analytical method is computationally more efficient and its results are less noisy. 
+</p>
+
+  <figcaption>The technical information on the methods used to count satellite trails is available at the <a href="simulations.html">simulations page</a>.</figcaption>
+
+
+    <figure><a href="figures/effects-crossings.svg" target="_blank" rel="noopener"><img src="figures/effects-crossings.png" alt="Discrete trail counts and analytical predictions versus exposure time for seven field areas." loading="lazy"></a><figcaption>The points count individual satellites crossing the field of view. The curves predict their mean from density and angular speed. <a href="papers/BHG21.pdf#page=5">Bassa et al., Fig. 3</a></figcaption></figure>
+
+    <figure><video src="figures/FORS_trails.mp4" aria-label="Satellite crossings and analytical density above Paranal" width="1000" height="800" style="display:block;width:100%;height:auto" autoplay muted loop playsinline controls></video>
+      
+      <figcaption> Simulation of 64 thousand satellites. Coloured dots are illuminated satellites, with dot size indicating brightness. Grey dots are satellites in Earth’s shadow. The coloured background shows the corresponding satellite density computed analytically. This is a map of the sky above Paranal, with the zenith at the centre and the horizon at the rim.</figcaption></figure>
+
+</section>
+
+<section><h2 id="data-loss">From trail counts to data loss</h2>
+
+  <p><strong>A crossing costs a galaxy survey some searchable sky. It can cost a targeted observation its only useful measurement if it passes over the target.</strong> We measure the cost of a constellation in terms of data loss: the average fraction of the instrument’s field of view affected by trails. In H26 we approximate each trail’s width from the satellite’s magnitude. A newer method computes the width over which the trail’s signal remains detectable above the noise. A particularly bright satellite can saturate the detector. Electronic or optical ghosts and reflections within the instrument can then spoil a much larger fraction of the data. The LSST Camera at Rubin Observatory is particularly sensitive to these effects for satellites brighter than <i>V</i> ≈ 4. The simulation adds the area of each trail and counts overlapping pixels once for each trail that crosses them. The sum can exceed 100% of the image area: averaged over the entire image, each pixel is then covered by more than one trail.</p>
+
+<figure><a href="figures/bhg21-imaging-spectroscopy.pdf" target="_blank" rel="noopener">
+  <img src="figures/bhg21-imaging-spectroscopy.png" loading="lazy" alt="Four sky maps comparing detectable trails and data loss for the Rubin camera and the 4MOST high-resolution spectrograph."></a>
+  <figcaption>Sky maps of the number of detectable satellite trails in an exposure (left) and effect on the observations (right), for an imaging camera (top, with a very faint limiting magnitude) and a spectrograph (bottom, with a much brighter limiting magnitude). The constellation is the same as for the previous figure, with 64 000 satellites.       
+  </figcaption>
+</figure>
+</section>
+
+<section><h2 id="total">Total data losses</h2>
+
+<p><strong>Summing the data losses over the whole sky and over the whole year gives the total losses  </strong> 
+
+For a given time, the average data loss is integrated over the whole observable sky. This is the averaged for a whole night, repeating the calculation every few minutes, then over the whole year. The result is the average fraction of astronomical data that are lost to satellite trails. </p>
+
+<figure><a href="figures/compareHighLow.png" target="_blank" rel="noopener"><img src="figures/compareHighLow.png" loading="lazy" alt="Comparison of data loss for high and low satellite populations."></a>
+  <figcaption>Comparison of data loss for high and low constellations with same ground coverage. The total losses are represented by the shaded areas. In this example, the losses caused by the high constellation (red)are about 10 times larger than those caused by the low constellation (grey), although both are designed to provide the same service.
+  </figcaption>
+</figure>
+</section>
+
+<section>
+  <h2 id="special">Special cases</h2>
+  <h3 id="spectroscopy">Spectroscopy and hidden sunlight</h2>
+<p><strong>A <a href="https://www.eso.org/public/teles-instr/technology/spectroscopy/">spectrograph</a> disperses the light from the telescope into its individual wavelengths. This reveals a great deal about the object, but most spectra retain little or no spatial information.</strong> A slit can preserve position along its length, while the detector uses its other dimension to record wavelength. When a satellite crosses the slit, its light can therefore appear in the spectrum without the familiar streak seen in an image.</p>
+<figure><a href="figures/eso1002d.jpg" target="_blank" rel="noopener"><img src="figures/eso1002d.jpg" loading="lazy" alt="ESO illustration of a spectrograph slit selecting light from a star and its surroundings."></a><figcaption>Most spectrographs select the light to be split using a slit, which can be long or very short, or even just a small hole. Only light entering that opening reaches the spectrograph (not shown here), which produces a spectrum of the slit. A satellite crossing the slit would contribute a secondary spectrum. <a href="https://www.eso.org/public/images/eso1002d/">ESO/M. Janson</a>.</figcaption></figure>
+<figure><a href="figures/hm23-hot-star-detail.pdf" target="_blank" rel="noopener"><img src="figures/hm23-hot-star-detail.png" loading="lazy" alt="Close-up of two absorption lines in a hot-star spectrum, with black and coloured curves showing different contamination levels."></a><figcaption>Detail of the spectrum of a hot star. The black line is the uncontaminated spectrum. The coloured lines correspond to various levels of contamination. <a href="papers/HM23.pdf#page=7">HM23, Fig. 5a, right panel</a>.</figcaption></figure>
+<p><strong>Near the spectrograph’s limiting magnitude, a satellite can leave just enough reflected sunlight to distort a faint target’s spectrum and too little to make the crossing obvious.</strong> When the satellite’s effective magnitude is close to the limit for that exposure, its contribution in an individual spectral resolution element is comparable to the detection threshold. If the target is also near that limit, the two signals can be comparable where they overlap. Solar absorption lines mixed with the target’s own lines can then bias measurements, including a velocity inferred from their wavelengths. The same crossing contributes a smaller fraction of the light from a brighter target.</p>
+
+
+<h2 id="infrared">Thermal infrared and very short exposures</h2>
+<p><strong>A warm satellite can leave a thermal trail even in Earth’s shadow. A narrow field and a very short exposure make such a crossing rare.</strong> The telescope and sky are themselves bright thermal emitters. VISIR on the VLT takes individual integrations as short as 0.02 s in a 38″ × 38″ field. In the HW20 scenario, a satellite gave a trail with signal-to-noise of about 9 at 2,000 km, 12 at 1,200 km and 50 at 300 km. Yet the predicted probability of contamination in one such integration during civil twilight was only about one in a million. These are estimates for an individual detector integration. <a href="papers/HW20.pdf#page=10">Hainaut &amp; Williams, §5.3</a></p>
+
+<h2 id="occultations">Occultations</h2>
+<p><strong>Eclipse by satellites are negligible.</strong> 
+
+A satellite passing in fron of a star will block its light, causing a mini-eclipse, an occultation. This effect is however negligible: the probability of a satellite occulting a star is extremely low, and the duration of the occultation is very short (a fraction of a millisecond).</p>
+
+Even if such an occultation were to occur, its effect would be very small. In the worst case of a total occultation (the satellites completely hides the star), its duration is less than a millisecond, which is much shorter than the exposure time of any astronomical observation (typically a few minutes, sometings as short as a few seconds). The resulting error is therefore 0.1% in the worst case, and much smaller in most cases. The effect of occultations by satellites is therefore negligible for all practical purposes.
+
+
+
+</section></article>
+<footer><div class="wrap"><span>Olivier R. Hainaut (ESO) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><a href="index.html#references">Papers and reports</a></div></footer>
+</main></div></body></html>

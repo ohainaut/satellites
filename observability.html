@@ -1,0 +1,188 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When are satellites observable? | Satellite skies</title><link rel="stylesheet" href="style.css"></head><body id="top"><a class="skip" href="#main">Skip to article</a><div class="page">
+
+  <nav class="toc" aria-label="Table of contents"><div class="toc-content">
+
+    <ul class="menu-links">
+  <li><a href="https://ohainaut.github.io/">OLIVIER HAINAUT</a></li>
+  <li><a href="index.html">Satellite Constellations &amp; Astronomy</a></li>
+  <li><a href="#top">When are satellites observable?</a>
+    <ul>
+      <li><a href="#horizon">Which satellites are in sight?</a></li>
+      <li><a href="#sunlight">When does a satellite enter shadow?</a></li>
+      <li><a href="#magnitude">How bright is bright enough?</a></li>
+      <li><a href="#night">From dusk to dawn</a></li>
+    </ul>
+  </li>
+</ul></div></nav>
+
+<main class="content" id="main">
+<header class="hero"><a href="figures/paranalHorizonZoom.png" target="_blank" rel="noopener"><img src="figures/paranalHorizonZoom.png" alt="Satellites crossing the sky above Paranal.">
+  <span class="credit">Satellites above the horizon at Paranal . ESO</span></a></header>
+  <span class="credit">Satellite trails over the Atacama Desert · F. Kamphues, ESO/M. Kornmesser</span></a></header>
+
+
+<nav class="pages" aria-label="Main navigation">
+  <a href="index.html">Overview</a>
+  <a href="observability.html"  aria-current="page">Observability</a>
+  <a href="observations.html">Observations</a>
+  <!--<a href="cumulative.html">Cumulative effects</a>-->
+  <!--<a href="mitigations.html">Mitigations</a>-->
+  <a href="simulations.html">Simulations</a>
+  <a href="satCon.html">WEB simulator</a>
+  <a href="index.html#references">Papers &amp; reports</a>
+</nav>
+
+
+
+<h1>When are satellites observable?</h1>
+<article>
+  <p><strong>A telescope can be in darkness while the satellites above it are still in sunshine.</strong> 
+    
+  For a satellite to be observable from a given place,
+  <ul>
+    <li><strong>that place must be at night</strong>, the sun must be below the horizon,</li>
+    <li><a href="#horizon"><strong>the satellite must be above the horizon</strong></a>,</li>
+    <li><a href="#sunlight"><strong>the satellite must be in sunlight</strong></a>, not in Earth’s shadow,</li>
+    <li><a href="#magnitude"><strong>the satellite must be bright enough</strong></a>.</li>
+  </ul>
+    
+  
+
+
+<section>
+<h2 id="horizon">Which satellites are in sight?</h2>
+<p><strong>Stand at one observatory and the Earth hides most of a constellation. Only ~5% are above the horizon, and 0.5% above 30° elevation.</strong> 
+  
+  The local horizon is the plane tangent to Earth at the observer. It cuts an orbital shell into a small accessible cap and a much larger hidden region. 
+  For a uniformly populated spherical shell at height <i>h</i> above an Earth of radius <i>R</i>, the fraction above the horizon is <i>h</i> / [2(<i>R</i> + <i>h</i>)]. This gives roughly 4% at 550 km and 8% at 1,200 km. In an actual shell the orbital inclination concentrates satellites at particular latitudes, so a site-specific count can differ.</p>
+
+  <figure><a href="figures/obs-horizon.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/obs-horizon.png" alt="Earth in cross-section, showing satellites that clear the local horizon"></a><figcaption>The circle is the silhouette of the Earth, with the black dot marking the observatory. All the satellites above the observatory's horizon are in blue, and all the red ones, below the horizon, are not visible.</figcaption></figure>
+
+
+  <h3 id="zenith-distance">Why the horizon is crowded</h3>
+  <p><strong>Satellites crowd the horizon because a small patch of sky there covers a much larger piece of an orbital shell than the same patch overhead.</strong> Looking straight up, we see the nearest part of the shell almost face-on. Looking towards the horizon, we see a more distant stretch at a shallower angle, so more satellites fall within the same field of view. </p>
+
+  <figure><a href="figures/skyAnim.gif" target="_blank" rel="noopener"><img src="figures/skyAnim.gif" alt="Animation of satellites crossing the sky above Paranal, with many more near the rim than near the centre."></a><figcaption>The simulated sky above the VLT at Paranal. The centre is directly overhead and the rim is the horizon. Orange satellites are sunlit and grey satellites are in Earth’s shadow.</figcaption></figure>
+
+  <h3 id="elevation">Elevation and altitude</h3>
+  <p>Let's generalize the "above the horizon" question.
+
+  The elevation is the angle between the satellite and the horizon. An object with an elevation between 0 and 10 degrees will be very very close to the horizon, and most likely very difficult to see (trees, clouds, pollution, even mountains will get in the way). Most professional telescopes cannot point below 20 deg elevations, and most observations are performed above 30 deg.</p>
+
+  <p>The altitude of the satellites above the Earth also has an influence: higher satellites will remain above the horizon (or above any elevation) longer, so a larger fraction of their constellation will be visible. Typically, 3-10% of a constellation is in sight, and about 10x less above 30 deg elevation -- 0.3 to 1%. </p>
+
+
+  <figure id="fraction-vs-altitude"><a href="figures/fraction-vs-altitude.webp" target="_blank" rel="noopener"><img src="figures/fraction-vs-altitude.webp" loading="lazy" alt="Four curves show the fraction of satellites above 0°, 10°, 20° and 30° elevation increasing with orbital altitude."></a><figcaption>The fraction of the constellation's satellites above each elevation threshold as a function of orbital altitude. An elevation of 0° marks the horizon, and 30° is the limit above which most astronomical observations are performed.</figcaption></figure>
+  </p>
+
+
+<!--
+<p><strong>Of the satellites above Paranal’s horizon in the equinox simulation, about 90% are below 30° elevation and only 10% are above 30°.</strong> The simulation counts about 2,000 spacecraft above the horizon, including those in Earth’s shadow. About 200 are above 30°. The other 1,800 occupy the low band around the horizon, even though it covers only half the sky.</p>
+--->
+
+</section>
+
+
+<section><h2 id="sunlight">When does a satellite enter shadow?</h2>
+
+<p><strong>Sunset at ground level comes before sunset overhead.</strong> 
+  
+  A high spacecraft can see over the curve of Earth to the Sun. In a spherical-Earth approximation, a satellite directly overhead at 550 km enters shadow when the Sun is about 23° below the observer’s horizon. At 1,200 km that angle grows to about 33°. Across the sky the transition is staggered: a satellite towards the setting Sun can remain illuminated after one towards the east has entered shadow.</p>
+
+  <p>Once it falls into shadow, the satellite is completely dark, and becomes invisible to the naked eye and to all telescopes (in the optical).</p>
+
+<figure><a href="figures/obs-shadow.jpg" target="_blank" rel="noopener"><img loading="lazy" src="figures/obs-shadow.jpg" alt="Illustration of satellites crossing the boundary between sunlight and Earth’s shadow"></a><figcaption>Earth’s shadow advances through the orbital shells as evening progresses. Illustration by ESO/L. Calçada.</figcaption></figure>
+
+<h2 id="altitude">The trade between fleet size and orbital altitude</h2>
+
+<p><strong>
+  A much larger fleet in low orbits can put just as many satellites within sight of an observatory as a smaller fleet in higher orbits.</strong>
+  
+  A higher satellite sees a larger footprint on Earth. In the synthetic comparison below, each fleet is scaled to put about 500 satellites above <em>20° elevation</em>. This coverage measure takes about 74,700 satellites at 500 km, but only 11,300 at 2,000 km. Although the two constellations have the same number of satellites above the horizon (using the 20° elevation cut), the lower shell disappears into shadow much earlier. Equal coverage can therefore produce very different numbers of satellite trails during the night.</p>
+
+<figure class="figure-pair">
+  <a href="figures/SatNumber_SunElevSynthConst10k.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/SatNumber_SunElevSynthConst10k.png" width=300  alt="Satellite counts above 20 degrees for shells scaled to equal coverage, plotted against solar elevation"></a>
+
+  <a href="figures/obs-equal-coverage.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/obs-equal-coverage.png" width=300 alt="Satellite counts above 20 degrees for shells scaled to equal coverage, plotted against solar elevation"></a>
+  <figcaption>
+    <b>a:</b> Number of satellites in-sight and illuminated as a function of the elevation of the Sun. Each constellation has 10000 satellites. Note the dramatic effect of the constellation altitude.
+    <b>b:</b> Same, but the number of satellites in each shell is scaled to give equal coverage (500 satellites above 20° elevation). The higher shells remain illuminated longer, so the number of sunlit satellites is much larger than for the lower shells.
+  </figcaption>
+</figure>
+
+<h2 id="constellations-2030">A constellation scenario for around 2030</h2>
+
+<p><strong>By 2030, there could be over 60 000 satellites in orbit, and possibly 20x more in 2040. </strong>
+
+Before the first constellation launched, there were about 2500 satellites on low orbits. Today (2026), there are about 13000. Satellite operators have filed plans for over 2 000 000. Jonathan McDowell keeps an up-to-date <a href="https://planet4589.org/space/con/conlist.html" target="_blank" rel="noopener">list</a>. </p>
+
+<p>The simulation below shows a schenario with 60 000, which is plausible for 2030. </p>
+
+<figure>
+  <a href="figures/bhg21-fig10.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/bhg21-fig10.png" alt="Simulation of 60 000 satellites above Paranal"></a>
+  <figcaption>
+    Number of satellites (log scale) above 20° elevation and in sunlight, for a scenario with 60 000 satellites, seen from the VLT on Paranal, as a function of the solar elevation. The simulation shows that, in summer, even at midnight, there are still hundreds of sunlit satellites above 20° elevation.
+  </figcaption>
+</figure>
+
+
+<p><strong>This world map shows the number of illuminated satellites higher than 30° in the local sky.</strong> This companion scenario uses 64,526 spacecraft in the same constellation families, with a revised OneWeb population. The colours give the count for an observer at each location when the Sun’s declination is −23°. The labelled curves mark twilight. Counts vary with both the latitude of the observer and the depth of the Sun below the local horizon. This and the previous figures illustrate plausible deployments around 2030.</p>
+<figure><a href="figures/satObs_30.png" target="_blank" rel="noopener"><img src="figures/satObs_30.png" loading="lazy" alt="World map of the number of sunlit spacecraft above 30 degrees elevation for the 64,526-satellite scenario."></a><figcaption>The colour bar counts satellites above 30° elevation. Sites in deep night have no illuminated spacecraft overhead, while sites closer to twilight can have hundreds. Note that sites at very low and very high latitudes have satellites visible during the whole night.</figcaption></figure>
+
+</section>
+
+
+<section><h2 id="magnitude">How bright is bright enough?</h2>
+<p><strong>A sunlit satellite can still be too faint to see. Under an exceptionally dark sky, a fully dark-adapted eye can just make out a stationary star of magnitude 7.</strong> Astronomers measure apparent brightness on a scale that runs backwards: smaller magnitudes mean brighter objects. Five magnitudes correspond to a factor of 100 in received light, so a magnitude 0 star is 100 times as bright as a magnitude 5 star. The brightest familiar objects have negative magnitudes. Venus can reach about −4.7 at its brightest, and the full Moon is about −12.7.</p>
+
+<figure><a href="figures/eso1322c.jpg" target="_blank" rel="noopener"><img loading="lazy" src="figures/eso1322c.jpg" alt="Star chart of Centaurus, with larger dots marking brighter stars."></a><figcaption>Map of a constellation showing the stars visible with the naked eye. <small>Credit: ESO, IAU and Sky &amp; Telescope.</small></figcaption></figure>
+
+<p><strong>Across the whole sky, about 5,000 stars are bright enough to see by eye under dark conditions if we adopt magnitude 6 as the limit.</strong> 
+  
+  The <a href="https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/bsc5p.html">Yale Bright Star Catalogue</a> contains 5,023 entries are brighter than <i>V</i> = 6, 170 are brighter than <i>V</i> = 3, and only four are brighter than <i>V</i> = 0. These counts include both celestial hemispheres so, From any one site at any one moment, the horizon hides half the sky, and atmospheric extinction makes faint stars near the horizon harder to see.</p>
+
+
+<p><strong>Moonlight and city lights brighten the sky behind the stars, so the faintest stars disappear first.</strong> 
+  
+  Scattered moonlight can wash out much of the star pattern around full Moon. Artificial skyglow near a city, especially in its centre, can be even stronger. If the naked-eye limit shifts from magnitude 6 to magnitude 3, only about one star in thirty from the original count is bright enough to remain visible.</p>
+
+<p><strong>A moving point is harder to pick out. For a satellite crossing the sky, magnitude 5 to 6 is a more practical naked-eye limit.</strong>
+  To see a satellite by eye, it must be above the horizon, illuminated, and bright enough to clear the observer’s threshold. Even in ideal conditions that generally means brighter than magnitude 7 (<i>V</i> &lt; 7). </p>
+
+<p><strong>A moving satellite fainter than about <i>V</i> = 6 is usually invisible to the naked eye, but a telescope can record a trail from a much fainter satellite.</strong> 
+  
+  A medium-sized telescope can image a stationary point source as faint as magnitude 20, and a large telescope can easily reach magnitude 25. In deep images, essentially any sunlit  satellite crossing the field can therefore leave a detectable trail, provided its light remains bright enough as it spreads across the detector. Keeping satellites fainter than magnitude 7 helps avoid the most damaging effects. A very bright satellite can saturate the detector and produce optical reflections or electronic ghosts that spoil data well beyond the trail itself. In a susceptible instrument, an exceptionally bright satellite can render an entire exposure unusable, with the threshold around <i>V</i> = 2–4 depending on the camera. The <a href="observations.html">Observations page</a> explains how these effects arise.</p>
+</section>
+
+
+
+
+
+<section>
+  <h2 id="night">From dusk to dawn</h2>
+  <p><strong>Through the night, the number overhead barely changes. The number in sunlight can fall almost to zero.</strong> 
+    This simulation accounts for 48,000 satellites (Starlink generations 1 and 2 and a reduced OneWeb Phase 2) from the VLT on Paranal (25° S). At the spring equinox about 2,000 satellites are above the horizon at a time. Roughly half remain sunlit at the end of evening astronomical twilight, when the Sun reaches −18°. The count continues to fall until even the high shells in view enter shadow. Before dawn the sequence reverses.</p>
+
+<figure><a href="figures/obs-spring.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/obs-spring.png" alt="Three panels of equinox satellite counts by local solar time and minimum elevation"></a><figcaption>Spring equinox at Paranal. Black counts spacecraft in sight, cyan counts the sunlit subset, and orange and red apply apparent-magnitude cuts of 6 and 5. Blue shading marks daylight and the stages of twilight. The three panels represent all satellites above the horizon, the satellites above 10° elevation, and those above 30° elevation (where most astronomical observations take place).</figcaption></figure>
+
+<h2 id="seasons">Winter, spring and summer</h2>
+<p><strong>The deeper the Sun goes below the horizon, the longer the observatory spends under a sky clear of sunlit satellites.</strong> 
+  Hold the site and fleet fixed and follow the cyan curve at midnight. At Paranal the Sun then lies about 88° below the horizon at the June winter solstice, 65° at the September equinox and 42° at the December summer solstice. In winter the sunlit count is essentially zero for several hours. The spring dip is shorter. In summer roughly 250 spacecraft are still illuminated somewhere above the horizon at midnight, though only about a dozen are above 30° elevation.</p>
+
+<figure><a href="figures/SL1R2OW2R_25_winterSummer2.webp" target="_blank" rel="noopener"><img src="figures/SL1R2OW2R_25_winterSummer2.webp" alt="At Paranal the sunlit satellite count reaches zero before winter midnight but stays near 250 at summer midnight."></a><figcaption>Two solstices at Paranal, joined at local midnight. The left half follows a winter evening towards midnight. The right half follows a summer morning towards dawn. The cyan curve counts sunlit satellites above the horizon (top) and above 30° elevation (bottom).</figcaption></figure>
+
+</section>
+
+
+  
+
+
+
+
+<p>The <a href="observations.html">next page</a> describes how satellites affect astronomical observations.</p></section></article>
+
+
+
+<footer><div class="wrap"><span>Olivier R. Hainaut (ESO) · ohainaut@eso.org · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div></footer>
+
+</main></div></body></html>

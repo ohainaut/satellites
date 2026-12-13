@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satellite megaconstellations &amp; astronomy</title>
+  <link rel="stylesheet" href="style.css"></head>
+  <body id="top"><a class="skip" href="#main">Skip to article</a><div class="page">
+
+
+<nav class="toc" aria-label="Table of contents"><div class="toc-content">
+<ul class="menu-links">
+  <li><a href="https://ohainaut.github.io/">OLIVIER HAINAUT</a></li>
+  <li><a href="index.html">Satellite Constellations &amp; Astronomy</a></li>
+  <li><a href="#top">Simulations</a>
+    <ul>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#simulator">Simulator</a></li>
+      <li><a href="satCon.html">Web-tool</a></li></ul>
+  </li>
+</ul></div></nav>
+
+
+<main class="content" id="main">
+<header class="hero"><a href="figures/eso2004a.jpg" target="_blank" rel="noopener"><img src="figures/eso2004a.jpg" alt="Areas of the sky most affected by satellite constellations"><span class="credit">Areas of the sky most affected by satellite constellations · ESO/Y. Beletsky/L. Calçada</span></a></header>
+
+<nav class="pages" aria-label="Main navigation">
+  <a href="index.html">Overview</a>
+  <a href="observability.html">Observability</a>
+  <a href="observations.html">Observations</a>
+  <!--<a href="cumulative.html">Cumulative effects</a>-->
+  <!--<a href="mitigations.html">Mitigations</a>-->
+  <a href="simulations.html" aria-current="page">Simulations</a>
+  <a href="satCon.html">WEB simulator</a>
+  <a href="index.html#references">Papers &amp; reports</a>
+</nav>
+
+
+<h1>Simulations</h1>
+
+Direct link to the <strong><a href="satCon.html">Web simulator</a></strong>
+
+<section>
+<h2 id="methods">Simulation Methods</h2>
+
+I use 3 techniques to simulate the satellite constellations and their effects:
+<ul>
+  <li><strong>Geometric approximation</strong>, as used in our paper <a href="papers/HW20.pdf">HW20</a>: the
+    geometry of the constellation is simplified in a uniform 
+    sphere. This distorts the distribution of satellites in latitude,
+    overestimating their numbers at low latitude, underestimating it at
+    latitudes close to the actual inclination of the satellites, and
+    overestimating it again above these latitudes. The advantage however
+    is that the simulations are then extremely simple, based on basic
+    geometry.
+    
+    <figure><a href="figures/geometricApprox.png" target="_blank" rel="noopener"><img src="figures/geometricApprox.png" alt="Geometric approximation of satellite distribution" width="300"></a>
+    <figurecaption>Density of satellites on their orbital sphere as a
+	  function of latitude, for two Walker constellations with orbital
+	  inclinations of 50 and 80°, and for the uniform
+	  approximation. From HW20.</figcaption></figure>
+    </figure>
+  </li>
+
+  <li><strong>Numerical simulation</strong>: the position of each individual satellite
+    is computed fairly realistically (assuming simple keplerian orbits,
+    no perturbations). For a given position of the observatory, the
+    apparent position and visibility is computed for each
+    satellite. This method is fool-proof, but computationally
+    heavy. Also, as the number of satellites in a region of interest
+    can be low, the simulations must be repeated to reach a sufficient
+    statistics.
+    The method used is very similar to that presented by Johnathan
+    McDowell in his paper (<a href="https://iopscience.iop.org/article/10.3847/2041-8213/ab8016/meta">ApJl 892, 2, 2020</a>).
+
+
+    <figure><a href="figures/numericSim.png" target="_blank" rel="noopener"><img src="figures/numericSim.png" alt="Numerical simulation of satellite distribution" width="300"></a>
+    <figcaption>Example of a numerical simulation of satellites. The apparent position and illumination of each satellite is computed individually.</figcaption></figure>
+  </li>
+  
+  
+  <li><strong>Analytical simulations</strong>: the satellites are not considered
+    individually, but as a density distribution over their orbit. This
+    distribution is represented (exactly) as a mathematical
+    function. The various quantities (number of satellites, their
+    velocity, their magnitude...) is computed analytically. This method, 
+    which is lightning-fast, is described in our <a href="papers/BHG21.pdf">BHG21</a> paper. Currently this works for Walker constellations.
+
+    <figure><a href="figures/analyticSim.png" target="_blank" rel="noopener"><img src="figures/analyticSim.png" alt="Analytical simulation of satellite distribution" width="300"></a>
+    <figcaption>Example of an analytic simulation of
+	  satellites, showing the density of satellites on the whole sky (zenith at the center, horizon at the edge). From BHG21.</
+    </figcaption></figure>
+  </li>
+</ul>
+</section>
+
+<section>
+<h2 id="simulator">Simulator</h2>
+
+The discrete numerical and the analytical methods described above are implemented in a simulator, which can be used to visualize the effects of satellite constellations on astronomical observations. The simulator can be used to compute the number of satellites visible at a given time, their apparent magnitude, and their effect on observations.
+
+The simulatore is available on <a href="https://github.com/ohainaut/SatConAnalytic">GitHub</a> as a <t>SatConAnalytic</t> Python package.
+
+
+    <figure class="figure-pair">
+      <a href="figures/obsSky.png" target="_blank" rel="noopener"><img src="figures/obsSky.png" alt="Examples of satConAnalytic simulations" width="300"></a>
+      <a href="figures/earthMap.png" target="_blank" rel="noopener"><img src="figures/earthMap.png" alt="Examples of satConAnalytic simulations" width="300"></a>
+      
+      <figcaption>Example of SatConAnalytic simulations, showing the density of satellites on the whole sky (left: zenith at the center, horizon at the edge), and over the earth (right).</figcaption>
+    </figure>
+</section>
+
+<section>
+<h2 id="webtool">Web-tool</h2>
+Some of the simulations can be run directly in your web browser, using the <strong><a href="satCon.html">Web simulator</a></strong>. 
+
+
+
+    <figure><a href="satCon.html" target="_blank" rel="noopener"><img src="figures/webTool.png" alt="Screenshot of the satCon webtool" width="300"></a>
+    <figcaption>Online simulator. Click to try it out!
+    </figcaption></figure>
+
+</section>
+
+</article>
+
+<footer><div class="wrap"><span>Olivier R. Hainaut (ESO) · ohainaut@eso.org · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div></footer>
+
+</main></div></body></html>

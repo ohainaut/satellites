@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cumulative effects | Satellite skies</title><link rel="stylesheet" href="style.css"></head><body id="top"><a class="skip" href="#main">Skip to article</a><div class="page">
+<nav class="toc" aria-label="Table of contents"><div class="toc-content">
+
+
+<ul class="menu-links">
+  <li><a href="https://ohainaut.github.io/">OLIVIER HAINAUT</a></li>
+  <li><a href="index.html">Satellite Constellations &amp; Astronomy</a></li>
+  <li><a href="#top">Cumulative effects</a>
+    <ul><li><a href="#loss-budget">What counts as an acceptable loss?</a></li><li><a href="#global-population">One sky, one population limit</a></li><li><a href="#brightness-and-number">Why brightness changes the limit</a></li></ul>
+  </li>
+</ul></div></nav>
+
+
+<main class="content" id="main">
+<header class="hero"><a href="figures/eso2607a.jpg" target="_blank" rel="noopener"><img src="figures/eso2607a.jpg" alt="One hour of satellite trails above the Atacama Desert"><span class="credit">Satellite trails over the Atacama Desert · F. Kamphues, ESO/M. Kornmesser</span></a></header>
+
+
+<nav class="pages" aria-label="Main navigation">
+  <a href="index.html">Overview</a>
+  <a href="observability.html" >Observability</a>
+  <a href="observations.html" >Observations</a>
+  <a href="cumulative.html" aria-current="page">Cumulative effects</a>
+  <a href="mitigations.html">Mitigations</a>
+  <a href="simulations.html">Simulations</a>
+  <a href="satCon.html">WEB simulator</a>
+  <a href="index.html#references">Papers &amp; reports</a>
+</nav>
+
+
+
+
+
+<h1>Cumulative effects</h1>
+<article><p><strong>Every observatory sees the combined satellite population. A fleet can have a small effect on its own and still add to a substantial loss of usable sky.</strong> For each orbital shell, the model counts illuminated spacecraft in the telescope’s direction and weights their crossings by the detector area that a trail spoils. At low contamination these lost areas add almost directly. Light from unresolved satellites and light scattered through the atmosphere also add, in flux units. The resulting background increase and the fraction of pixels spoiled by trails measure different kinds of damage.</p>
+<section><h2 id="loss-budget">What counts as an acceptable loss?</h2>
+<p><strong>Three per cent is already the scale of all equipment-related losses at the Very Large Telescope. Satellites should account for only a small part of that amount.</strong> H26 uses technical downtime as an operational benchmark for the mean fraction of an exposure’s field rendered unusable. It calls losses below 0.3% “good”, comparable in scale to familiar defects such as cosmic-ray hits and bad detector columns. From 0.3% to 3% the loss is “marginal”, from 3% to 30% it is “bad”, and at 30% or above it is “disastrous”. A 3% field loss means that an average of three pixels in every hundred are unusable. The cost to a particular programme depends on what falls on those pixels.</p>
+</section><section><h2 id="global-population">One sky, one population limit</h2>
+<p><strong>H26’s conclusion pairs two conditions: fewer than about 100,000 satellites in total, with the satellites fainter than visual magnitude 7 at a reference distance of 550 km.</strong> The estimate comes from varying the population of a representative mix of orbital shells while holding their relative distribution fixed. H26 compared fields at zenith and at 30° elevation towards the Sun, with the Sun 21° below the horizon. In the 64,526-satellite reference scenario at <i>V</i><sub>550 km</sub> = 7, FORS2 loses 0.14% of its field at zenith and 0.60% at 30° elevation. In the separate million-satellite orbital-data-centre scenario at the same reference brightness, the corresponding losses reach 5.9% and 16%. These are predictions for those observing geometries. The approximate 100,000 scale is a global upper bound for keeping losses within the technical benchmark, while the preferred 0.3% level leaves less room.</p>
+</section><section><h2 id="brightness-and-number">Why brightness changes the limit</h2>
+<p><strong>A modest population of bright spacecraft can do the damage of a much larger faint population on a camera susceptible to saturation.</strong> The horizontal axis below runs towards brighter satellites on the right. Moving upwards increases the number in orbit. On FORS2, affected pixels lie mainly along the trails. On Rubin’s LSST Camera, a sufficiently bright crossing can also produce electronic cross-talk in other parts of the detector. H26 estimates that at <i>V</i><sub>550 km</sub> ≤ 6, around 2,000 satellites can already cause a 3% LSST loss, and 20,000 can cause a 30% loss. This sensitivity to the bright part of the population makes an average fleet magnitude an inadequate description of the risk.</p>
+<figure><a href="figures/loss-population.svg" target="_blank" rel="noopener"><img src="figures/loss-population.svg" alt="Two loss maps. FORS2 loss increases chiefly with population, while Rubin LSST loss rises steeply as satellites brighten from magnitude 7 to 6." loading="lazy"></a><figcaption>Mean field-of-view loss for VLT/FORS2 (upper panel) and Rubin/LSST (lower panel). The colour scale is a fraction of the field, so 10<sup>−2</sup> means 1%. The points mark the paper’s example populations. <a href="papers/H26.pdf#page=13">H26, Fig. 11c–d</a>.</figcaption></figure>
+</section>
+
+
+
+
+
+
+
+
+<div style="overflow-x:auto"><table><thead><tr><th scope="col">Population and camera</th><th scope="col">Trails at zenith</th><th scope="col">Trails at 30°</th><th scope="col">Loss at zenith</th><th scope="col">Loss at 30°</th></tr></thead><tbody><tr><th scope="row">64,526 satellites · FORS2</th><td>0.145</td><td>0.804</td><td>0.136%</td><td>0.598%</td></tr><tr><th scope="row">One million · FORS2</th><td>4.27</td><td>11.5</td><td>5.93%</td><td>16.0%</td></tr><tr><th scope="row">One million · LSST</th><td>11.6</td><td>31.3</td><td>1.08%</td><td>2.90%</td></tr></tbody></table></div>
+<figure><a href="figures/effects-loss.svg" target="_blank" rel="noopener"><img src="figures/effects-loss.png" alt="Paired all-sky maps of satellite density and FORS2 field loss for the 64,526-satellite population." loading="lazy"></a><figcaption>Local satellite density (left) and the inferred FORS2 field loss (right) at solar elevation −24°. The centre of each sky disk is zenith and the rim is the horizon. <a href="papers/H26.pdf#page=8">H26, Fig. 3a–b</a></figcaption></figure>
+
+
+
+<p><strong>Making a satellite brighter can greatly increase the damage even when the number of crossings stays the same.</strong> In H26’s million-satellite example, brightening the population by one magnitude, from 7 to 6 at 550 km, raises the LSST zenith loss from about 1.1% to 39%. Saturation and cross-talk account for the abrupt increase. A count of trails per exposure by itself would miss this change.</p>
+
+
+
+
+<section><h2 id="scattered-light">Very bright satellites and scattered light</h2>
+<p><strong>A bright satellite can affect a telescope pointing elsewhere. Molecules and aerosols scatter some of its light across the sky, much as they do moonlight.</strong> H26 computes this contribution from every illuminated satellite above the observer, including those outside the field. Its importance depends on source brightness, angular separation and atmospheric extinction. This added background increases photon noise across an image. Masking the visible streak leaves that noise in the data. <a href="papers/H26.pdf">H26, §2.4</a></p>
+
+<p><strong>Moonlight makes the sky glow even when the Moon is well outside the telescope’s field. Stars and sunlit satellites do the same on very different scales.</strong> 
+  
+  Each map places the zenith at the centre and the horizon around the rim. The colours show how much light the atmosphere scatters into each direction, in units of natural dark-sky brightness. Each map has its own colour scale.</p>
+
+  <figure class="sky-comparison"><div class="sky-panels">
+    <a href="figures/skyBrightness_FullMoon.webp" target="_blank" rel="noopener"><img src="figures/skyBrightness_FullMoon.webp" loading="lazy" alt="A bright halo around the eastern full Moon fades gradually across the sky."></a>
+    <a href="figures/skyBrightness_Stars.webp" target="_blank" rel="noopener"><img src="figures/skyBrightness_Stars.webp" loading="lazy" alt="A broad band of scattered starlight extends across the sky."></a><a href="figures/w.webp" target="_blank" rel="noopener"><img src="figures/w.webp" loading="lazy" alt="Scattered light from illuminated satellites increases towards the western horizon."></a></div>
+    <figcaption><strong>Full Moon.</strong> The glow peaks near the Moon in the east. Even overhead, the scattered moonlight is 39 times as bright as the natural dark sky in this example. <strong>Bright stars.</strong> The scattered light from 4,610 stars adds up to a diffuse background. At the zenith it contributes 4.2% of the natural dark-sky brightness. <strong>Satellites.</strong> Of the 67,251 spacecraft in this model, 2,602 are above the horizon and 1,359 are sunlit. Together they add about 0.01% at the zenith, with a stronger glow towards the setting Sun in the west.
+    </figcaption>
+  </figure>
+
+  <p><strong>A proposed fleet of orbital mirrors illustrates how a relatively small population could brighten the sky even outside its intended beam.</strong> H26 modelled Reflect Orbital–like reflectors with approximately 3,000 m² of mirror area, assuming that none aimed its beam at the observatory. The fraction of light diffused by the mirror is uncertain. For the adopted off-beam brightness, about <i>V</i><sub>550 km</sub> = −4.3, the 5,000-mirror scenario adds 27% of the natural dark-sky background at zenith and 37% at the low pointing in Table 1. These are consequences of the assumed reflectivity, attitude and fleet size. <a href="papers/H26.pdf#page=10">H26, §3.4 and Figs. 7–10</a></p>
+<figure><a href="figures/reflect-orbital-fig8.pdf" target="_blank" rel="noopener"><img src="figures/reflect-orbital-fig8.png" loading="lazy" alt="Reflect Orbital scattered-light map with separate brightness scales for three proposed fleet sizes."></a><figcaption>H26, Fig. 8. The map shows the sky above Paranal with the Sun 20° below the horizon. Read the same colours against the three scales for the proposed 2027, 2030 and 2035 fleets. The rightmost scale gives the added brightness for 50,000 mirrors viewed outside their beams. Select the figure to open the original vector detail.</figcaption></figure>
+<p><strong>In the 50,000-mirror Reflect Orbital scenario, an observation that takes one hour under a dark sky would need roughly three to four hours to reach the same quality.</strong> H26 estimates that scattered light from the mirrors would add about 200–300% to the natural background, bringing the total sky brightness to three to four times its original value. For a faint source whose noise is dominated by sky photons, the signal-to-noise ratio scales as √(t/B), where <i>t</i> is the exposure time and <i>B</i> is the sky brightness. A sky that brightens by <i>x</i>% therefore requires <i>x</i>% more exposure time to recover the same signal-to-noise ratio. If only the original hour is available, objects that were just at the detection limit fall below it.</p>
+<p><strong>Even in the Atacama Desert, an observatory cannot escape light scattered from very bright satellites above its horizon.</strong> Observatories such as Paranal are built in remote desert areas, far from major sources of artificial light. That distance protects them from much of the skyglow produced by towns and cities. In H26’s 50,000-mirror scenario, scattered light from orbit would degrade Paranal’s pristine dark sky to a brightness approaching that of a suburban sky, even outside the mirrors’ beams.</p>
+<figure><a href="figures/dark-skies.jpg" target="_blank" rel="noopener"><img src="figures/dark-skies.jpg" loading="lazy" alt="Illustration of the Bortle scale showing the changing appearance of the night sky as light pollution increases."></a><figcaption>The Bortle scale illustrates how the appearance of the night sky changes from a pristine observing site to a light-polluted city. Credit: ESO/P. Horálek, M. Wallner.</figcaption></figure>
+
+
+</article>
+<footer><div class="wrap"><span>Olivier R. Hainaut (ESO) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><a href="index.html#references">Papers and reports</a></div></footer>
+</main></div></body></html>
